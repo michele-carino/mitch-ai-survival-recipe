@@ -19,3 +19,17 @@ services:
     volumes:
       - ./game-of-life:/workdir/game-of-life
     command: ["sh", "-c", "npm install && npx jest --config jest.config.js"]
+
+  js-serve:
+    user: "${UID:-1000}:${GID:-1000}"
+    image: node:18-alpine
+    profiles: ["tools"]
+    working_dir: /workdir/game-of-life
+    volumes:
+      - ./game-of-life:/workdir/game-of-life
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      - PORT=3000
+      - HOST=0.0.0.0
+    command: ["sh", "-c", "npm install && npm run serve"]
