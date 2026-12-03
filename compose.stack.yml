@@ -1,0 +1,21 @@
+# Stack-specific Docker Compose override for JavaScript project
+# This file extends compose.yml with JavaScript-specific services
+
+services:
+  js-lint:
+    user: "${UID:-1000}:${GID:-1000}"
+    image: node:18-alpine
+    profiles: ["tools"]
+    working_dir: /workdir/game-of-life
+    volumes:
+      - ./game-of-life:/workdir/game-of-life
+    command: ["sh", "-c", "npm install && npx eslint . --ext .js --format stylish"]
+
+  js-test:
+    user: "${UID:-1000}:${GID:-1000}"
+    image: node:18-alpine
+    profiles: ["tools"]
+    working_dir: /workdir/game-of-life
+    volumes:
+      - ./game-of-life:/workdir/game-of-life
+    command: ["sh", "-c", "npm install && npx jest --config jest.config.js"]
